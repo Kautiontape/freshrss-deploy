@@ -2,5 +2,14 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "local>Kautiontape/renovate-config"
+  ],
+  "packageRules": [
+    {
+      "description": "Hold Postgres 19 until 19.1 (due 2027-02-11), then remove this rule. The image tag has no minor version, so Renovate can't wait for it",
+      "matchPackageNames": [
+        "pgautoupgrade/pgautoupgrade"
+      ],
+      "allowedVersions": "<19"
+    }
   ]
 }
